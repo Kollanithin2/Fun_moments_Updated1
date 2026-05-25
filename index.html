@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Fun Moments — Your Private Gallery</title>
+    <meta name="description" content="A private, secure photo and video gallery with admin-managed access." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+
+      <!-- ═══ WELCOME SCREEN ═══════════════════════════════ -->
+      <section class="welcome-screen" id="welcomeScreen" aria-label="Welcome">
+        <div class="aurora-field" aria-hidden="true">
+          <span class="aurora aurora-one"></span>
+          <span class="aurora aurora-two"></span>
+          <span class="aurora aurora-three"></span>
+        </div>
+        <nav class="topbar" aria-label="Main">
+          <!-- New Premium Logo SVG -->
+          <div class="brand-mark" aria-label="Fun Moments logo">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer ring -->
+              <circle cx="22" cy="22" r="16" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <!-- Middle ring -->
+              <circle cx="22" cy="22" r="10" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
+              <!-- Aperture blades -->
+              <circle cx="22" cy="22" r="5" fill="white" opacity="0.95"/>
+              <circle cx="22" cy="22" r="2.5" fill="#07080a"/>
+              <!-- Spec / highlight -->
+              <circle cx="24.5" cy="19.5" r="1" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="nav-pills">
+            <span>Private library</span>
+            <span>Admin issued access</span>
+          </div>
+        </nav>
+        <main class="hero">
+          <p class="eyebrow">Fun Moments</p>
+          <h1>Every moment,<br>beautifully kept.</h1>
+          <p class="hero-copy">
+            A private, fast photo and video workspace — yours to control,
+            yours to share, exactly as you want.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-action" id="startButton" type="button">Open Gallery</button>
+            <button class="ghost-action" id="demoButton" type="button">Sign in</button>
+          </div>
+        </main>
+      </section>
+
+      <!-- ═══ LOGIN SCREEN ═════════════════════════════════ -->
+      <section class="login-screen hidden" id="loginScreen" aria-label="Login">
+        <div class="login-aura" aria-hidden="true"></div>
+        <div class="login-panel" id="loginPanel">
+          <div class="brand-lockup">
+            <div class="brand-mark" style="width:2.4rem;height:2.4rem;" aria-label="logo">
+              <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22" cy="22" r="16" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                <circle cx="22" cy="22" r="10" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
+                <circle cx="22" cy="22" r="5" fill="white" opacity="0.95"/>
+                <circle cx="22" cy="22" r="2.5" fill="#07080a"/>
+                <circle cx="24.5" cy="19.5" r="1" fill="white" opacity="0.7"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Welcome back</h2>
+              <p>Sign in with your admin-issued credentials.</p>
+            </div>
+          </div>
+          <form id="loginForm">
+            <label>
+              User ID
+              <input id="loginUserId" name="userId" autocomplete="username" value="admin" required />
+            </label>
+            <label>
+              Password
+              <input type="password" id="loginPassword" value="Admin@123" autocomplete="current-password" required />
+            </label>
+            <button class="primary-action full" type="submit">Sign in</button>
+          </form>
+          <p class="hint">Default: <strong>admin</strong> / <strong>Admin@123</strong></p>
+        </div>
+        <div class="welcome-toast hidden" id="welcomeToast"></div>
+      </section>
+
+      <!-- ═══ WORKSPACE ════════════════════════════════════ -->
+      <section class="workspace hidden" id="workspace" aria-label="Gallery workspace">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="control close"    id="macClose"></span>
+            <span class="control minimize" id="macMin"></span>
+            <span class="control maximize" id="macMax"></span>
+          </div>
+
+          <div class="brand-lockup compact">
+            <div class="brand-mark" style="width:2rem;height:2rem;" aria-label="logo">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22" cy="22" r="16" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+                <circle cx="22" cy="22" r="10" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+                <circle cx="22" cy="22" r="5" fill="white" opacity="0.94"/>
+                <circle cx="22" cy="22" r="2.5" fill="#07080a"/>
+              </svg>
+            </div>
+            <strong>Fun Moments</strong>
+          </div>
+
+          <!-- Library group -->
+          <div class="sidebar-group">
+            <div class="sidebar-group-header">Library</div>
+            <button class="nav-button active" data-tab="photos" type="button">
+              <i data-lucide="image" class="icon"></i> Photos
+            </button>
+            <button class="nav-button" data-tab="recents" type="button">
+              <i data-lucide="clock" class="icon"></i> Recents
+            </button>
+            <button class="nav-button" data-tab="hidden-media" type="button">
+              <i data-lucide="eye-off" class="icon"></i> Hidden
+            </button>
+            <button class="nav-button" data-tab="trash" type="button">
+              <i data-lucide="trash-2" class="icon"></i> Trash
+            </button>
+          </div>
+
+          <!-- Pinned group -->
+          <div class="sidebar-group">
+            <div class="sidebar-group-header">Pinned</div>
+            <button class="nav-button" data-tab="favorites" type="button">
+              <i data-lucide="heart" class="icon"></i> Favorites
+            </button>
+            <button class="nav-button" data-tab="memories" type="button">
+              <i data-lucide="sparkles" class="icon"></i> Memories
+            </button>
+            <button class="nav-button" data-tab="screenshots" type="button">
+              <i data-lucide="crop" class="icon"></i> Screenshots
+            </button>
+            <button class="nav-button" data-tab="shared" type="button">
+              <i data-lucide="share-2" class="icon"></i> Shared
+            </button>
+            <button class="nav-button" data-tab="places-map" type="button">
+              <i data-lucide="map" class="icon"></i> Places
+            </button>
+            <button class="nav-button" data-tab="images-only" type="button">
+              <i data-lucide="camera" class="icon"></i> Images
+            </button>
+            <button class="nav-button" data-tab="videos-only" type="button">
+              <i data-lucide="video" class="icon"></i> Videos
+            </button>
+          </div>
+
+          <!-- My Albums group -->
+          <div class="sidebar-group">
+            <div class="sidebar-group-header">
+              <span>My Albums</span>
+              <button id="addAlbumBtn" class="add-album-btn" type="button" title="New Album">
+                <i data-lucide="plus" style="width:13px;height:13px;"></i>
+              </button>
+            </div>
+            <div id="sidebarAlbumsList" class="sidebar-albums-list"></div>
+          </div>
+
+          <!-- Sharing group -->
+          <div class="sidebar-group">
+            <div class="sidebar-group-header">Sharing</div>
+            <button class="nav-button" id="sidebarSharedBtn" type="button">
+              <i data-lucide="users" class="icon"></i> Shared Albums
+            </button>
+            <button class="nav-button" id="sidebarActivityBtn" type="button">
+              <i data-lucide="bell" class="icon"></i> Activity
+            </button>
+          </div>
+
+          <!-- Utilities at bottom -->
+          <div class="sidebar-group" style="margin-top:auto;">
+            <div class="sidebar-group-header">Utilities</div>
+            <button class="nav-button" data-view="upload" type="button" id="sidebarUploadBtn">
+              <i data-lucide="upload" class="icon"></i> Upload
+            </button>
+            <button class="nav-button" data-view="admin" type="button" id="sidebarAdminBtn">
+              <i data-lucide="shield" class="icon"></i> Admin Settings
+            </button>
+            <button class="nav-button" data-view="settings" type="button" id="sidebarSettingsBtn">
+              <i data-lucide="settings" class="icon"></i> Settings
+            </button>
+            <button class="nav-button" id="logoutButton" type="button">
+              <i data-lucide="log-out" class="icon"></i> Logout
+            </button>
+          </div>
+
+          <div class="profile-chip" id="profileChip"></div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="content">
+          <!-- Floating Toolbar -->
+          <header class="content-header">
+            <div class="toolbar-left">
+              <!-- Window controls in header, visible only when sidebar is collapsed -->
+              <div class="window-controls header-window-controls" aria-hidden="true">
+                <span class="control close"    id="macCloseHeader"></span>
+                <span class="control minimize" id="macMinHeader"></span>
+                <span class="control maximize" id="macMaxHeader"></span>
+              </div>
+
+              <button class="mac-btn" id="mobileHeaderBackBtn" style="display:none;width:auto;padding:0 9px;border-radius:5px;font-size:0.78rem;gap:3px;" type="button">
+                <i data-lucide="chevron-left" style="width:13px;height:13px;"></i> Back
+              </button>
+              <button class="mac-btn" id="sidebarToggleBtn" title="Toggle Sidebar">
+                <i data-lucide="sidebar" style="width:15px;height:15px;"></i>
+              </button>
+              <div class="nav-history">
+                <button class="mac-btn" id="historyBackBtn" title="Go Back" disabled>
+                  <i data-lucide="chevron-left" style="width:15px;height:15px;"></i>
+                </button>
+                <button class="mac-btn" id="historyForwardBtn" title="Go Forward" disabled>
+                  <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+
+              <div class="header-title-group" id="headerTitleGroup">
+                <h2 id="viewTitle" style="margin:0;">Photos</h2>
+                <span class="header-item-count" id="headerItemCount">0 Items</span>
+              </div>
+            </div>
+
+            <!-- Segmented control -->
+            <div class="segmented-control" id="librarySegmentedControl" role="tablist" aria-label="Library view">
+              <button class="active" data-library="all" type="button">All Photos</button>
+              <button data-library="days" type="button">Days</button>
+              <button data-library="months" type="button">Months</button>
+              <button data-library="years" type="button">Years</button>
+            </div>
+
+            <div class="toolbar-right">
+              <!-- Select toggle -->
+              <button class="mac-btn" id="multiSelectToggleBtn" style="font-size:0.75rem;width:56px;">Select</button>
+              <!-- Add Photos button (Only shown when viewing custom albums) -->
+              <button class="mac-btn" id="albumUploadBtn" style="font-size:0.75rem; width:auto; padding:0 12px; gap:4px; display:none; background: var(--accent); color: #fff; border-color: var(--accent); align-items:center;" type="button">
+                <i data-lucide="plus" style="width:13px;height:13px;"></i> Add Photos
+              </button>
+              <!-- Aspect ratio -->
+              <button class="mac-btn" id="aspectRatioBtn" title="Grid aspect" style="font-size:0.75rem;width:62px;">Square</button>
+              <!-- Search -->
+              <input id="searchInput" type="search" placeholder="Search…" style="max-width:160px;" />
+              <!-- Theme -->
+              <button class="mac-btn" id="themeToggleBtn" title="Toggle theme">
+                <i data-lucide="moon" id="themeIcon" style="width:14px;height:14px;"></i>
+              </button>
+              <!-- Mobile menu button -->
+              <button class="mac-btn circular-menu-btn" id="mobileMenuBtn" title="Menu" style="display:none;" type="button">
+                <i data-lucide="menu" style="width:15px;height:15px;"></i>
+              </button>
+              <!-- Permissions -->
+              <div class="permissions-dropdown-container">
+                <button class="mac-btn" id="permissionsBtn" title="Access Security">
+                  <i data-lucide="shield" style="width:14px;height:14px;"></i>
+                </button>
+                <div class="permissions-dropdown hidden" id="permissionsDropdown">
+                  <div class="permissions-dropdown-header">
+                    <i data-lucide="shield-check" style="width:14px;height:14px;color:var(--green);"></i>
+                    <strong>Access Security</strong>
+                  </div>
+                  <div class="permissions-dropdown-list" id="permissionsDropdownList"></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Gallery Scroll Container -->
+          <div class="gallery-scroll-container" id="galleryScrollContainer">
+
+            <section class="view" id="galleryView">
+              <div class="media-grid" id="mediaGrid"></div>
+            </section>
+
+            <section class="view hidden" id="collectionsView">
+              <div class="collections-container">
+                <div class="collections-pills-grid" id="collectionsPillsGrid"></div>
+              </div>
+            </section>
+
+            <section class="view hidden" id="uploadView">
+              <div class="airdrop-container">
+                <div class="upload-zone airdrop-zone" id="uploadZone">
+                  <input id="fileInput" type="file" accept="image/*,video/*" multiple style="display:none;" />
+                  <div class="airdrop-radar">
+                    <div class="airdrop-ripple ripple-1"></div>
+                    <div class="airdrop-ripple ripple-2"></div>
+                    <div class="airdrop-ripple ripple-3"></div>
+                    <div class="airdrop-glow-ring"></div>
+                    <div class="airdrop-center">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="airdrop-icon">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="7" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="12" cy="12" r="1" fill="currentColor" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="airdrop-text">
+                    <h3>AirDrop to Library</h3>
+                    <p>Drag photos and videos here to import instantly.</p>
+                  </div>
+                  <button class="primary-action" type="button" id="pickFilesButton" style="margin-top:0.5rem;">Select Files</button>
+                </div>
+                <div class="upload-list" id="uploadList"></div>
+              </div>
+            </section>
+
+            <section class="view hidden" id="adminView">
+              <div class="admin-grid">
+                <article class="admin-card">
+                  <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;letter-spacing:-0.02em;">Add User</h3>
+                  <form id="addUserForm">
+                    <label>Person name <input id="newUserName" placeholder="Display name" required /></label>
+                    <label>User ID <input id="newUserId" placeholder="login id" autocomplete="off" required /></label>
+                    <label>Temporary password <input id="newUserPassword" placeholder="password" autocomplete="new-password" required /></label>
+                    <label>Access role
+                      <select id="newUserRole">
+                        <option value="read-write-download">Read, write, download</option>
+                        <option value="view-download">View and download</option>
+                        <option value="view-only">View only</option>
+                      </select>
+                    </label>
+                    <button class="primary-action full" type="submit">Create User</button>
+                  </form>
+                </article>
+                <article class="admin-card users-card">
+                  <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;letter-spacing:-0.02em;">User Access</h3>
+                  <div id="userList"></div>
+                </article>
+              </div>
+            </section>
+
+            <section class="view hidden" id="settingsView">
+              <div class="settings-container">
+                <!-- Will be dynamically populated by renderSettingsView() -->
+              </div>
+            </section>
+
+          </div>
+        </main>
+
+        <!-- iOS Floating Mobile Navigation Container -->
+        <div class="mobile-nav-container" id="mobileNavContainer">
+          <!-- State A: Library & Collections Capsule -->
+          <nav class="mobile-floating-capsule capsule-state-a" id="mobileTabBar">
+            <button class="tab-item active" data-mobile-tab="photos" type="button">
+              <!-- Overlapping images icon matching the third screenshot -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tab-icon">
+                <rect x="3" y="7" width="13" height="13" rx="2.5" ry="2.5" />
+                <path d="M8 3h11a2 2 0 0 1 2 2v11" />
+              </svg>
+              <span class="tab-label">Library</span>
+            </button>
+            <button class="tab-item" data-mobile-tab="collections" type="button">
+              <!-- Stacked card-like folders icon matching the third screenshot -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tab-icon">
+                <rect x="4" y="5" width="16" height="14" rx="3" />
+                <line x1="4" y1="10" x2="20" y2="10" />
+                <line x1="4" y1="15" x2="20" y2="15" />
+              </svg>
+              <span class="tab-label">Collections</span>
+            </button>
+          </nav>
+          
+          <!-- State B: Left Library Circle (Scroll to Top) -->
+          <button class="mobile-nav-circle-btn state-b-left" id="mobileLeftLibBtn" type="button" aria-label="Scroll to Top">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tab-icon">
+              <rect x="3" y="7" width="13" height="13" rx="2.5" ry="2.5" />
+              <path d="M8 3h11a2 2 0 0 1 2 2v11" />
+            </svg>
+          </button>
+          
+          <!-- State B: Center Segmented Capsule -->
+          <nav class="mobile-floating-capsule capsule-state-b">
+            <button class="seg-item" data-library-seg="years" type="button">Years</button>
+            <button class="seg-item" data-library-seg="months" type="button">Months</button>
+            <button class="seg-item active" data-library-seg="all" type="button">All</button>
+          </nav>
+          
+          <!-- State A & B Right Button: Search button -->
+          <button class="mobile-search-btn" id="mobileSearchBtn" data-mobile-tab="search" type="button" aria-label="Search">
+            <i data-lucide="search" class="tab-icon"></i>
+          </button>
+        </div>
+
+
+        <!-- Floating batch actions bar -->
+        <div class="batch-actions-bar hidden" id="batchActionsBar">
+          <span id="batchCountText">0 selected</span>
+          <div class="batch-actions-buttons">
+            <button id="batchFavBtn" title="Toggle Favorite"><i data-lucide="heart"></i></button>
+            <button id="batchDownloadBtn" title="Download Selected"><i data-lucide="download"></i></button>
+            <button id="batchDeleteBtn" title="Move to Trash" style="color:var(--red);"><i data-lucide="trash-2"></i></button>
+          </div>
+          <button id="batchCancelBtn" class="ghost-action" style="min-height:1.9rem;border-radius:5px;padding:0 9px;font-size:0.77rem;margin:0;">Cancel</button>
+        </div>
+
+      </section><!-- end workspace -->
+
+      <!-- ═══ FULLSCREEN VIEWER — Complete Rebuild ════════ -->
+      <dialog class="viewer" id="viewerDialog">
+        <!-- Topbar — floats above, auto-hides -->
+        <div class="viewer-topbar" id="viewerTopbar">
+          <!-- Back button (Left) -->
+          <button class="viewer-round-btn" id="viewerCloseBtn" title="Close" aria-label="Close viewer">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          
+          <!-- Date & Time Capsule (Center) -->
+          <div class="viewer-date-capsule" id="viewerDateCapsule">
+            <div class="viewer-date-day" id="viewerDateDay">Friday</div>
+            <div class="viewer-date-time" id="viewerDateTime">5:51 PM</div>
+          </div>
+          
+          <!-- Actions button (Right) -->
+          <div class="viewer-more-container" style="position: relative;">
+            <button class="viewer-round-btn" id="viewerMoreBtn" title="More Actions" aria-label="More actions">
+              <i data-lucide="more-horizontal"></i>
+            </button>
+            <!-- Dropdown menu for more actions (hidden by default) -->
+            <div class="viewer-actions-dropdown hidden" id="viewerActionsDropdown"></div>
+          </div>
+        </div>
+
+        <!-- Previous / Next nav -->
+        <button class="viewer-nav viewer-prev" id="viewerPrev" type="button" aria-label="Previous photo">‹</button>
+
+        <!-- Image area — fills screen -->
+        <div id="viewerContent">
+          <!-- Overlays inside image content area -->
+          <div class="viewer-image-badge-left" id="viewerBadgeRaw">RAW</div>
+          <div class="viewer-image-badge-right" id="viewerBadgeLive">
+            <i data-lucide="aperture" style="width: 12px; height: 12px;"></i>
+            <i data-lucide="chevron-right" style="width: 10px; height: 10px;"></i>
+          </div>
+        </div>
+
+        <!-- Next -->
+        <button class="viewer-nav viewer-next" id="viewerNext" type="button" aria-label="Next photo">›</button>
+
+        <!-- Info panel -->
+        <aside class="info-panel" id="infoPanel"></aside>
+
+        <!-- Adjustments Panel -->
+        <aside class="adjust-panel hidden" id="adjustPanel">
+          <div class="adjust-panel-header">
+            <h3>Adjust Photo</h3>
+            <button class="adjust-reset-btn" id="adjustResetBtn">Reset</button>
+          </div>
+          <div class="adjust-sliders">
+            <div class="adjust-slider-row">
+              <label>Exposure</label>
+              <div class="adjust-slider-control">
+                <input type="range" id="adjExposure" min="-50" max="50" value="0" />
+                <span id="adjExposureVal">0</span>
+              </div>
+            </div>
+            <div class="adjust-slider-row">
+              <label>Contrast</label>
+              <div class="adjust-slider-control">
+                <input type="range" id="adjContrast" min="-50" max="50" value="0" />
+                <span id="adjContrastVal">0</span>
+              </div>
+            </div>
+            <div class="adjust-slider-row">
+              <label>Saturation</label>
+              <div class="adjust-slider-control">
+                <input type="range" id="adjSaturation" min="-100" max="100" value="0" />
+                <span id="adjSaturationVal">0</span>
+              </div>
+            </div>
+            <div class="adjust-slider-row">
+              <label>Warmth</label>
+              <div class="adjust-slider-control">
+                <input type="range" id="adjWarmth" min="-30" max="30" value="0" />
+                <span id="adjWarmthVal">0</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Filmstrip dock -->
+        <div class="viewer-filmstrip" id="viewerFilmstrip"></div>
+
+        <!-- Bottom Controls Bar (Below filmstrip) -->
+        <div class="viewer-bottom-bar" id="viewerBottomBar">
+          <!-- Share button (Left) -->
+          <button class="viewer-round-btn" id="viewerShareBtn" title="Share Link" aria-label="Share Link">
+            <i data-lucide="share"></i>
+          </button>
+          
+          <!-- Central capsule (Heart, Info, Adjust) -->
+          <div class="viewer-central-capsule">
+            <button class="viewer-capsule-btn" id="viewerFavoriteBtn" title="Favorite">
+              <i data-lucide="heart"></i>
+            </button>
+            <button class="viewer-capsule-btn" id="viewerInfoToggleBtn" title="Info">
+              <i data-lucide="info"></i>
+            </button>
+            <button class="viewer-capsule-btn" id="viewerAdjustToggleBtn" title="Adjust">
+              <i data-lucide="sliders"></i>
+            </button>
+          </div>
+
+          <!-- Trash button (Right) -->
+          <button class="viewer-round-btn danger" id="viewerDeleteBtn" title="Move to Trash" aria-label="Delete">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      </dialog>
+
+      <!-- ═══ NEW ALBUM DIALOG — centered macOS sheet ══════ -->
+      <dialog id="createAlbumDialog">
+        <form method="dialog" id="createAlbumForm" style="display:grid;gap:14px;">
+          <h3 style="margin:0;font-size:1rem;text-align:center;font-weight:700;letter-spacing:-0.02em;">New Album</h3>
+          <p style="margin:0;font-size:0.78rem;color:var(--t2);text-align:center;">Give your album a name.</p>
+          <input type="text" id="newAlbumNameInput" placeholder="Album Name" required style="width:100%;height:2.4rem;border-radius:6px;" />
+          <div style="display:flex;gap:9px;justify-content:flex-end;">
+            <button type="button" id="cancelCreateAlbumBtn" class="ghost-action" style="min-height:2rem;padding:0 11px;font-size:0.82rem;border-radius:5px;">Cancel</button>
+            <button type="submit" class="primary-action" style="min-height:2rem;padding:0 11px;font-size:0.82rem;border-radius:5px;">Create</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- ═══ MEMORIES SLIDESHOW ═══════════════════════════ -->
+      <div class="memories-slideshow-overlay hidden" id="memoriesSlideshow">
+        <button class="slideshow-close-btn" id="closeSlideshowBtn" type="button">
+          <i data-lucide="x"></i>
+        </button>
+        <div class="slideshow-slide-container" id="slideshowContainer"></div>
+        <div class="slideshow-progress-bar">
+          <div class="slideshow-progress-fill" id="slideshowProgress"></div>
+        </div>
+        <div class="slideshow-caption" id="slideshowCaption">
+          <h2 id="slideshowTitle">Memory</h2>
+          <p id="slideshowDate"></p>
+        </div>
+      </div>
+
+      <!-- ═══ iOS ACTION SHEET ══════════════════════════════ -->
+      <dialog class="action-sheet" id="mobileActionSheet">
+        <div class="action-sheet-handle"></div>
+        <div class="action-sheet-title" id="actionSheetTitle">Photo Actions</div>
+        <div class="action-sheet-group">
+          <button class="action-sheet-item" id="sheetFavBtn" type="button">
+            <i data-lucide="heart" style="width:15px;height:15px;"></i> <span>Favorite</span>
+          </button>
+          <button class="action-sheet-item" id="sheetShareBtn" type="button">
+            <i data-lucide="share" style="width:15px;height:15px;"></i> <span>Share Link</span>
+          </button>
+          <button class="action-sheet-item" id="sheetDownloadBtn" type="button">
+            <i data-lucide="download" style="width:15px;height:15px;"></i> <span>Download</span>
+          </button>
+        </div>
+        <div class="action-sheet-group">
+          <button class="action-sheet-item danger" id="sheetDeleteBtn" type="button">
+            <i data-lucide="trash-2" style="width:15px;height:15px;"></i> <span>Delete</span>
+          </button>
+        </div>
+        <div class="action-sheet-group cancel">
+          <button class="action-sheet-item" id="sheetCancelBtn" type="button">Cancel</button>
+        </div>
+      </dialog>
+
+    </div><!-- end app-shell -->
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(console.error); });
+      }
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

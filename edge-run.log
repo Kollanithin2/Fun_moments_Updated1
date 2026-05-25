@@ -1,0 +1,14 @@
+﻿msedge.exe : 
+At line:1 char:1
++ & 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' --he ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DevTools listening on ws://127.0.0.1:9222/devtools/browser/9fcff05b-dcd6-461e-bb40-4c0c4817a85f
+[15644:26044:0524/150719.687:ERROR:chrome\browser\component_updater\edge_language_detection_model_installer.cc:97] 
+Edge Language Detection Model: On-demand update failed with error: 5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1779615443.363031   16712 re2.cc:242] Error parsing 
+'.*(/vice\.com/.+|/longreads\.com/.+|/technologyreview\.com/.+|/theatlantic\.com/.+|/theverge\.com/(t...': invalid 
+perl operator: (?!

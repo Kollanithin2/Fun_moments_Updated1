@@ -1,0 +1,22 @@
+{
+  "name": "Fun Movements Photos",
+  "short_name": "Photos Vault",
+  "description": "Secure, high-fidelity macOS/iOS inspired media archive and sharing center.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=192&q=80",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=512&q=80",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
